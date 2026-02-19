@@ -1,0 +1,24 @@
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/CHANGEME/argocd-test-helms.git
+    targetRevision: main
+  destination:
+    server: https://kubernetes.default.svc
+
+apps:
+  nginx:
+    enabled: true
+    namespace: default
+    path: nginx
+    helm:
+      values: |
+        replicaCount: 1
+
+  echo-server:
+    enabled: true
+    namespace: default
+    path: echo-server
+    helm:
+      values: |
+        replicaCount: 1
